@@ -1,0 +1,41 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/beshr/lab2_ws/build/arm_gazebo
+-- Install configuration: ""
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/launch
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/launch/sim.launch.py
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/launch/__pycache__
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/launch/__pycache__/sim.launch.cpython-313.pyc
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/config
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/config/controllers.yaml
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/worlds
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/worlds/arm_world.sdf
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/ament_index/resource_index/package_run_dependencies/arm_gazebo
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/ament_index/resource_index/parent_prefix_path/arm_gazebo
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/environment/ament_prefix_path.sh
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/environment/ament_prefix_path.dsv
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/environment/path.sh
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/environment/path.dsv
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/local_setup.bash
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/local_setup.sh
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/local_setup.zsh
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/local_setup.dsv
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/package.dsv
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/ament_index/resource_index/packages/arm_gazebo
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/cmake/arm_gazeboConfig.cmake
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/cmake/arm_gazeboConfig-version.cmake
+-- Installing: /home/beshr/lab2_ws/install/arm_gazebo/share/arm_gazebo/package.xml
