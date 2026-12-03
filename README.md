@@ -95,8 +95,8 @@ To upload the firmware you also need the **Arduino IDE** (or `arduino-cli`). The
 ## Build
 
 ```bash
-git clone <this-repo-url> arm_ws
-cd arm_ws
+git clone https://github.com/mariambeshrr/Lab2_ROS2.git 
+cd Lab2_ROS2
 colcon build
 source install/setup.bash
 ```
