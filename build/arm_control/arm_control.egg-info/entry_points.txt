@@ -1,2 +1,0 @@
-[console_scripts]
-trajectory_publisher = arm_control.trajectory_publisher:main
