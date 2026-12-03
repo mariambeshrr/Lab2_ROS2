@@ -16,8 +16,7 @@ Tested on **Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic**.
 ```
 .
 ├── README.md
-├── firmware/
-│   └── arm_servo_firmware/
+├── arduino/ 
 │       └── arm_servo_firmware.ino      # Arduino Uno sketch
 └── src/
     ├── arm_description/                # URDF (xacro), RViz config, display launch
