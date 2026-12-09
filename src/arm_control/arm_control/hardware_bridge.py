@@ -4,9 +4,9 @@ import time
 import rclpy
 from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory
-import serial 
+import serial  
 
-JOINT_NAMES = ['joint1', 'joint2', 'joint3', 'joint4']
+JOINT_NAMES = ['joint1', 'joint2']  
 
 
 class HardwareBridge(Node):
@@ -15,8 +15,8 @@ class HardwareBridge(Node):
 
         self.declare_parameter('port', '/dev/ttyACM0')
         self.declare_parameter('baud', 115200)
-        # Flip a joint's direction if the real servo turns the opposite way to Gazebo
-        self.declare_parameter('invert', [False, False, False, False])
+       
+        self.declare_parameter('invert', [False, False])
 
         port = self.get_parameter('port').value
         baud = self.get_parameter('baud').value
@@ -37,7 +37,7 @@ class HardwareBridge(Node):
         self.rx_buf = ''
 
         self.create_subscription(JointTrajectory, '/arm_controller/joint_trajectory', self.on_trajectory, 10)
-        self.create_timer(0.05, self.read_serial)  # print Arduino replies
+        self.create_timer(0.05, self.read_serial)  
         self.get_logger().info('Hardware bridge ready, listening on /arm_controller/joint_trajectory')
 
     def on_trajectory(self, msg: JointTrajectory):
@@ -53,8 +53,8 @@ class HardwareBridge(Node):
                 i = JOINT_NAMES.index(name)
                 if self.invert[i]:
                     rad = -rad
-                deg = 90.0 + math.degrees(rad)                         # 0 rad -> 90 deg
-                self.last_deg[i] = int(round(max(0.0, min(180.0, deg))))  # clamp 0..180
+                deg = 90.0 + math.degrees(rad)                       
+                self.last_deg[i] = int(round(max(0.0, min(180.0, deg)))) 
 
         t = point.time_from_start
         move_ms = int(t.sec * 1000 + t.nanosec / 1e6)

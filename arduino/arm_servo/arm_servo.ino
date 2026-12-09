@@ -1,8 +1,7 @@
 #include <Servo.h>
-
-int servo_num= 4;
-int servo_pin[servo_num] = {3, 5, 6, 9};   
-unsigned long time_ms = 20;                   
+const int servo_num = 2;
+const int servo_pin[servo_num] = {3, 5};   
+const unsigned long update_ms = 20;        
 
 Servo servos[servo_num];
 float startDeg[servo_num];
@@ -12,8 +11,8 @@ unsigned long moveStart = 0;
 unsigned long moveDuration = 0;
 unsigned long lastUpdate = 0;
 
-char buf[48];
-int bufLen = 0;
+char buf[32];
+uint8_t bufLen = 0;
 bool inMsg = false;
 
 void startMove(const int *angles, unsigned long durationMs) {
@@ -26,15 +25,17 @@ void startMove(const int *angles, unsigned long durationMs) {
 }
 
 void parseMessage(char *msg) {
-  int values[servo_num+ 1];
+  int values[servo_num + 1];
   uint8_t count = 0;
   char *tok = strtok(msg, ",");
-  while (tok != NULL && count < servo_num+ 1) {
+  while (tok != NULL && count < servo_num + 1) {
     values[count++] = atoi(tok);
     tok = strtok(NULL, ",");
   }
-  if (count != servo_num+ 1) {
-    Serial.println(F("ERR expected 5 values"));
+  if (count != servo_num + 1) {
+    Serial.print(F("ERR expected "));
+    Serial.print(servo_num + 1);
+    Serial.println(F(" values"));
     return;
   }
   long t = values[servo_num];
@@ -52,17 +53,17 @@ void parseMessage(char *msg) {
 void readSerial() {
   while (Serial.available()) {
     char c = Serial.read();
-    if (c == '<') {                 // start of a new message
+    if (c == '<') {                
       inMsg = true;
       bufLen = 0;
-    } else if (c == '>' && inMsg) { // end of message
+    } else if (c == '>' && inMsg) { 
       buf[bufLen] = '\0';
       inMsg = false;
       parseMessage(buf);
     } else if (inMsg) {
       if (bufLen < sizeof(buf) - 1) {
         buf[bufLen++] = c;
-      } else {                      // too long -> drop it
+      } else {                     
         inMsg = false;
         Serial.println(F("ERR message too long"));
       }
@@ -72,7 +73,7 @@ void readSerial() {
 
 void updateServos() {
   unsigned long now = millis();
-  if (now - lastUpdate < time_ms) return;
+  if (now - lastUpdate < update_ms) return;
   lastUpdate = now;
 
   float s = 1.0;
@@ -89,7 +90,7 @@ void updateServos() {
 void setup() {
   Serial.begin(115200);
   for (uint8_t i = 0; i < servo_num; i++) {
-    startDeg[i] = targetDeg[i] = currentDeg[i] = 90;  
+    startDeg[i] = targetDeg[i] = currentDeg[i] = 90;   
     servos[i].attach(servo_pin[i]);
     servos[i].write(90);
   }
