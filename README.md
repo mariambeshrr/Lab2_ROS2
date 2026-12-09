@@ -1,5 +1,11 @@
 # ROS 2 Assignment 1: Robotic Arm (URDF, Simulation and Hardware Control)
 
+**Team**
+- Shahd Taha Awad Mohammed (9374)
+- Mariam Beshr (9542)
+- Nour Tamer (9286)
+
+---
 A 4-DOF robotic arm modelled in URDF and simulated in **Gazebo (gz sim)** with **ros2_control**. It is shown in **RViz2** and drives **real servos through an Arduino Uno**. All three are commanded from the same topic, `/arm_controller/joint_trajectory`.
 
 ```
@@ -8,8 +14,6 @@ GUI / publisher node ──► /arm_controller/joint_trajectory ──┬──�
 ```
 
 Tested on **Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic**.
-
----
 
 ## Dependencies
 
