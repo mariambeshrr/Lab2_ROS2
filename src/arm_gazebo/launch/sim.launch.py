@@ -1,11 +1,5 @@
-"""Start gz sim + spawn the arm + ros2_control controllers + RViz2.
 
-One command on /arm_controller/joint_trajectory moves the arm in Gazebo;
-joint_state_broadcaster sends Gazebo's joint positions back as /joint_states,
-so robot_state_publisher / RViz2 follow the same motion.
-"""
 import os
-
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, RegisterEventHandler
