@@ -1,22 +1,15 @@
 <?xml version="1.0"?>
-<!--
-  4-DOF robotic arm (ROS 2 Assignment 1)
-  Chain: base_link -> joint1 -> L1 -> joint2 -> L2 -> joint3 -> L3 -> joint4 -> end_effector
-  Zero pose = arm pointing straight up. Every link frame sits at its joint (bottom of the link),
-  so the geometry is shifted up by half its length.
--->
 <robot name="arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ===== Dimensions from Section 1 (metres) ===== -->
+ 
   <xacro:property name="base_h" value="0.08"/>   <!-- base height from working plane -->
   <xacro:property name="base_w" value="0.10"/>   <!-- base footprint (chosen) -->
   <xacro:property name="l1_len" value="0.12"/>
   <xacro:property name="l2_len" value="0.15"/>
   <xacro:property name="l3_len" value="0.09"/>
   <xacro:property name="ee_len" value="0.06"/>
-  <xacro:property name="link_r" value="0.015"/>  <!-- cylinder radius (chosen) -->
+  <xacro:property name="link_r" value="0.015"/> 
 
-  <!-- Masses (chosen, light servo arm) -->
   <xacro:property name="base_m" value="0.50"/>
   <xacro:property name="l1_m"   value="0.12"/>
   <xacro:property name="l2_m"   value="0.10"/>
@@ -106,7 +99,7 @@
   <!-- joint4: wrist pitch at top of L3 -->
   <xacro:rev_joint name="joint4" parent="L3" child="end_effector" z="${l3_len}" axis="0 1 0"/>
 
-  <!-- ===== Simulation (only when a controllers file is passed, i.e. from arm_gazebo) ===== -->
+  <!-- ===== Simulation ===== -->
   <xacro:arg name="controllers_file" default=""/>
   <xacro:property name="controllers_file" value="$(arg controllers_file)"/>
   <xacro:if value="${controllers_file != ''}">
