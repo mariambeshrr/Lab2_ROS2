@@ -11,62 +11,6 @@ Tested on **Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic**.
 
 ---
 
-## Repository layout
-
-```
-.
-├── README.md
-├── arduino/ 
-│       └── arm_servo_firmware.ino      # Arduino Uno sketch
-└── src/
-    ├── arm_description/                # URDF (xacro), RViz config, display launch
-    │   ├── urdf/arm.urdf.xacro
-    │   ├── urdf/arm.ros2_control.xacro
-    │   ├── rviz/display.rviz
-    │   └── launch/display.launch.py
-    ├── arm_gazebo/                     # gz sim world, controllers, simulation launch
-    │   ├── worlds/arm_world.sdf
-    │   ├── config/controllers.yaml
-    │   └── launch/sim.launch.py
-    └── arm_control/                    # Python nodes
-        └── arm_control/
-            ├── trajectory_publisher.py # demo JointTrajectory publisher
-            └── hardware_bridge.py      # ROS 2 -> Arduino serial bridge
-```
-
-| Package | Type | Purpose |
-|---|---|---|
-| `arm_description` | ament_cmake | Robot model (links, joints, inertia), RViz view |
-| `arm_gazebo` | ament_cmake | Gazebo world, `gz_ros2_control` setup, `arm_controller` |
-| `arm_control` | ament_python | `trajectory_publisher` and `hardware_bridge` nodes |
-
----
-
-## The robot model
-
-The dimensions come from Section 1 of the assignment. Links are simple boxes and cylinders, and every link has `<visual>`, `<collision>` and `<inertial>`.
-
-| Link | Shape | Size |
-|---|---|---|
-| `base_link` | box | 10 × 10 × 8 cm (8 cm high) |
-| `L1` | cylinder | length 12 cm, radius 1.5 cm |
-| `L2` | cylinder | length 15 cm, radius 1.5 cm |
-| `L3` | cylinder | length 9 cm, radius 1.5 cm |
-| `end_effector` | box | 3 × 2 × 6 cm |
-
-Kinematic chain: `base_link → joint1 → L1 → joint2 → L2 → joint3 → L3 → joint4 → end_effector`
-
-| Joint | Type | Axis | Motion | Limits |
-|---|---|---|---|---|
-| `joint1` | revolute | Z | base rotation | −π/2 … +π/2 rad |
-| `joint2` | revolute | Y | shoulder pitch | −π/2 … +π/2 rad |
-| `joint3` | revolute | Y | elbow pitch | −π/2 … +π/2 rad |
-| `joint4` | revolute | Y | wrist pitch | −π/2 … +π/2 rad |
-
-In the zero pose (all joints at 0 rad) the arm points straight up. In simulation only, `base_link` is attached to a `world` link with a fixed joint so the arm stays on the ground.
-
----
-
 ## Dependencies
 
 ```bash
@@ -244,27 +188,3 @@ At least 2 servos are required (`joint1` and `joint2`). Pins with no servo conne
 
 **Power:** two small servos (e.g. SG90) can run from the Uno's 5V pin for testing. For 3–4 servos or larger ones (e.g. MG996R), power the servos from an **external 5–6 V supply (≥ 2 A)** and connect its GND to the Uno's GND.
 
----
-
-## Checklist
-
-- [x] URDF with 4 revolute joints (base + 3 arm segments), using the dimensions from Section 1
-- [x] All links have `<visual>`, `<collision>` and `<inertial>`
-- [x] Robot displays correctly in RViz2
-- [x] Robot loads and is visible in gz sim
-- [x] Python publisher node publishes to `/arm_controller/joint_trajectory`; the arm moves in gz sim and RViz2
-- [x] ROS 2 hardware bridge node
-- [x] Arduino firmware drives ≥ 2 servos
-- [x] Full pipeline: GUI → `/arm_controller/joint_trajectory` → USB serial → servos, together with Gazebo and RViz2
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Spawner stuck on `waiting for service /controller_manager/...` | `gz_ros2_control` is not installed: `sudo apt install ros-jazzy-gz-ros2-control` |
-| RViz: `No transform from [L1] to [base_link]` | Controllers are not running, see the row above |
-| `Cannot open /dev/ttyACM0` | Wrong port, the Serial Monitor is still open, or your user is not in `dialout` |
-| A servo turns the wrong way | Use the bridge's `invert` parameter |
-| Old Gazebo window still running | `pkill -f "gz sim"` |
